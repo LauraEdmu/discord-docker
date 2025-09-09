@@ -1,0 +1,27 @@
+services:
+  discord-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discord-bot
+    working_dir: /app
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - discord_api_key='0'
+      - logger_verbosity=info
+      - pdb_postmortem=True
+      - bot_status='Change Me'
+      - log_dms=False
+      - timeout_duration_minutes=10 
+      - channel_creation_message=True
+      - welcome_message='I hope you enjoy your stay!'
+      - default_role_id='YOUR_DEFAULT_ROLE_ID_HERE'
+      - role_to_watch_id='YOUR_ROLE_ID_HERE'
+      - dev_id='YOUR_DISCORD_ID_HERE'
+
+    volumes:
+      - ./main_logs:/app/main_logs

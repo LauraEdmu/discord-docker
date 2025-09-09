@@ -1,0 +1,4 @@
+discord.py
+aiofiles
+mmh3
+rich

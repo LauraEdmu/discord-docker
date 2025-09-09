@@ -1,0 +1,33 @@
+# Ignore Python cache & build files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Ignore virtual environments
+.venv/
+venv/
+env/
+
+# Ignore logs (kept outside container via volume anyway)
+*.log
+main_logs/
+
+# Ignore version control & editor cruft
+.git/
+.gitignore
+.gitattributes
+.idea/
+.vscode/
+*.swp
+*~
+
+# Ignore Docker’s own files
+Dockerfile
+.dockerignore
+docker-compose.yml
